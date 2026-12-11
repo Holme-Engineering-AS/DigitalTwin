@@ -73,7 +73,7 @@ Plug and play then means:
 - **The generated PLC code** for the same model revision (BIFROST ADR-0103).
 - **Process models**: one per system type, bound to the vessel's I/O channels by
   a binding file (see 3.3).
-- **Scenarios**: YAML, keyed by BIFROST object keys.
+- **Scenarios** (optional, later): YAML, keyed by BIFROST object keys.
 - **Recorded data** (later): historian and signed journal exports.
 
 ### 3.2 Simulated controllers
@@ -93,8 +93,8 @@ Plug and play then means:
 ### 3.3 Process simulation
 - Process models are FMUs (FMI 2/3), co-simulated with the Open Simulation
   Platform's `libcosim` (or FMPy for a first cut).
-- A **binding file** per vessel maps FMU variables to I/O points by BIFROST
-  addressing: `module` and `ch` for hardwired points, `table` and `address` for
+- A **binding file** per vessel (format decided by ADR when built) maps FMU
+  variables to I/O points by BIFROST addressing: `module` and `ch` for hardwired points, `table` and `address` for
   package points (ADR-0057 item 5, ADR-0117). Units are keys of BIFROST's
   `schema/units.yaml`.
 - Fidelity grows by need: (1) recorded-data replay, (2) logic and first-order
@@ -103,9 +103,9 @@ Plug and play then means:
 
 ### 3.4 Scenarios and instructor console
 - A scenario is a timed or condition-triggered list of actions on object keys:
-  process faults (`SW_P1` bearing temperature rising), I/O faults (wire break
-  on `PLC1_AI1` channel 1), platform faults (station down, network loss), and
-  expectations (operator acknowledges within 60 s, standby pump starts).
+  process faults, I/O faults (a wire break on one channel), platform faults
+  (station down, network loss), and expectations on the plant or the operator.
+  The format is decided by ADR when the scenario engine is built.
 - Scoring reads the twin's journal (BIFROST ADR-0021), which already records
   every operator action and alarm transition with time.
 - The instructor console is a separate web app; trainees use only the station
@@ -140,14 +140,7 @@ proposal.
   consumer and should help shape it.
 - The twin never writes to a vessel.
 
-## 6. First milestone (proposal)
+## 6. Build order
 
-Train on the demo vessel's SW cooling system:
-
-1. Load the demo vessel bundle from a pinned BIFROST release.
-2. Run controller `PLC1` in `plc-sim` with an injected `PlatformImage`.
-3. A first-order SW cooling process model bound to `PLC1_AI1` and the pump I/O.
-4. `drv-sim` feeding BIFROST's `tagd` and `alarmd`, with `gatewayd`, and the
-   unmodified `packages/hmi` on the `sw-cooling` page.
-5. One scenario: duty pump trips, standby pump starts through `SW_PG`, low
-   suction pressure alarm; scored from the journal.
+The work packages, their order and their done criteria are in
+[work-packages.md](../work-packages.md).
