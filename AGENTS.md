@@ -4,26 +4,30 @@ Instructions for AI coding agents working in this repository.
 
 ## Project
 
-BULWARK Twin is a digital twin of a vessel built on BIFROST
-(`Holme-Engineering-AS/holme-am`). It takes the vessel's BIFROST bundle as its
-only vessel input and runs it against simulated controllers and a simulated
-process. Read BIFROST's `AGENTS.md`; the same philosophy applies here.
+BULWARK Twin is a digital twin of a vessel's alarm, monitoring and control
+system. It is built on BIFROST, HOLME's alarm and monitoring system, which is
+HOLME-internal. The twin reaches BIFROST only through the interface contracts
+in `contracts/`.
 
 ## Rules
 
+- `contracts/` is the only description of BIFROST in this repository. Never
+  add BIFROST internals: its source, repository names or paths, internal
+  decision records, process or file names, formats, or anything copied from
+  them. If the twin needs more from BIFROST, propose a contract change for the
+  owner.
 - Write product code for a work package (`docs/work-packages.md`) only when the
-  ADRs it depends on are Accepted. If a task needs a contract no ADR fixes,
-  stop and ask.
-- `spec/` and `schema/` are human-owned oracles. Do not change them unless
-  explicitly instructed to change that specific content.
+  ADRs and contracts it depends on are Accepted. If a task needs an interface no
+  contract fixes, stop and ask.
+- `contracts/`, `spec/` and `schema/` are owner-approved. Do not change them
+  unless explicitly instructed to change that specific content.
 - Never change the content of an Accepted ADR. To change a decision, write a new
   ADR with the next free number.
-- Never re-implement BIFROST behaviour (library types, alarm state, command
-  handling, HMI). Use BIFROST code from the pinned release.
-- Refer to a vessel only by BIFROST object keys and I/O addressing, never by
-  `ObjIndex`.
-- No vessel or customer data in this repository (ADR-0002). Tests and examples
-  use BIFROST's demo vessel only.
+- Never re-implement what a BIFROST component provides behind a contract
+  (controller logic, alarm handling, operator screens). Test against mocks
+  written from the contracts.
+- Refer to vessel objects by key and to I/O by module and channel.
+- No vessel or customer data in this repository (ADR-0002).
 - Nothing in this repository writes to a vessel system (ADR-0004).
-- Files follow BIFROST's dialect: YAML 1.2 core schema, no anchors or aliases,
-  canonical JSON for generated files. Generated output is never committed.
+- YAML is YAML 1.2 core schema with no anchors or aliases. Generated output is
+  never committed.

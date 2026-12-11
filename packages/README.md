@@ -4,7 +4,8 @@ TypeScript packages. Planned:
 
 | Package | Contents |
 |---|---|
-| `instructor` | Instructor console: start, pause and rewind runs, inject faults, follow scores |
-| `scenario` | Scenario and binding loaders and checks against the bundle |
+| `instructor` | Instructor console: start, pause and rewind runs, inject faults, follow the event record |
+| `binding` | Process model binding loader and checks against the vessel description |
 
-Stations use BIFROST's `packages/hmi` unchanged; there is no twin station UI.
+Trainees use the operator stations of the operator system host; there is no
+twin trainee UI.

@@ -2,18 +2,18 @@
 
 - Status: Proposed
 - Date: 2026-12-11
-- Related: BIFROST ADR-0002, ADR-0058, ADR-0086
 
 ## Decision
 1. This repository holds the twin product: schemas, runtime, tools, generic
-   process models and scenarios for BIFROST's demo vessel.
-2. Process model bindings, scenarios and recorded data for a delivered vessel
-   live in that vessel's repository (BIFROST ADR-0002), under `twin/`, next to
-   the model they refer to. The layout of `twin/` is fixed in a later ADR.
-3. Customer data, historian or journal exports never enter this repository's
-   history.
+   process models, and mocks of the BIFROST components.
+2. Vessel description packages, process model bindings, scenarios and recorded
+   data for a delivered vessel are kept per vessel, outside this repository,
+   where HOLME keeps that vessel's project. Where and how is fixed in a later
+   ADR.
+3. Customer data and recorded vessel data never enter this repository's history.
+4. Tests use the sample vessel HOLME provides for development (open point).
 
 ## Reason
-Same as BIFROST ADR-0002: project baselines are frozen independently of product
-development, and vessel data must not enter product history. Government
-customers may also classify their vessel data.
+Project baselines are frozen independently of product development, and vessel
+data must not enter product history. Government customers may classify their
+vessel data.
