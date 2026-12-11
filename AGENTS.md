@@ -11,8 +11,8 @@ process. Read BIFROST's `AGENTS.md`; the same philosophy applies here.
 
 ## Rules
 
-- Design phase: write no product code until the owner accepts the ADRs in
-  `spec/adr/` that the code depends on. If a task needs a contract no ADR fixes,
+- Write product code for a work package (`docs/work-packages.md`) only when the
+  ADRs it depends on are Accepted. If a task needs a contract no ADR fixes,
   stop and ask.
 - `spec/` and `schema/` are human-owned oracles. Do not change them unless
   explicitly instructed to change that specific content.
@@ -22,8 +22,8 @@ process. Read BIFROST's `AGENTS.md`; the same philosophy applies here.
   handling, HMI). Use BIFROST code from the pinned release.
 - Refer to a vessel only by BIFROST object keys and I/O addressing, never by
   `ObjIndex`.
-- No vessel or customer data in this repository (ADR-0002). Scenarios here use
-  BIFROST's demo vessel only.
+- No vessel or customer data in this repository (ADR-0002). Tests and examples
+  use BIFROST's demo vessel only.
 - Nothing in this repository writes to a vessel system (ADR-0004).
 - Files follow BIFROST's dialect: YAML 1.2 core schema, no anchors or aliases,
   canonical JSON for generated files. Generated output is never committed.
