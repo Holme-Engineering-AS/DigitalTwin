@@ -42,31 +42,11 @@ Target market:
 
 The public page gives no specs, protocols, certifications or customers.
 
-## BIFROST (holme-am)
+## BIFROST
 
-`Holme-Engineering-AS/holme-am`: Bridge Interface For Real-time Onboard
-Supervision & Telemetry, the operator layer of HOLME's marine alarm and
-monitoring system. Architecture gate G0 passed 2026-11-12; 130+ ADRs.
-
-- **Philosophy**: one YAML object model per vessel; controller code, HMI,
-  documents and tests are all generated from it. Contracts are fixed in ADRs
-  before code. `spec/`, `schema/`, `alarm-ref/` and goldens are human-owned
-  oracles. Vessel data lives in separate vessel repositories that pin a product
-  release.
-- **Stack**: Rust server crates (`tagd`, `alarmd`, `journald`, `histd`,
-  `gatewayd`, `redund`), TypeScript generator, HMI (Canvas 2D + Solid) and
-  engineering workspace, protobuf IPC and gateway protocol, Beckhoff CX5240 with
-  TwinCAT/BSD controllers and a portable IEC 61131-3 PLC library, `plc-sim`
-  offline ST interpreter.
-- **Integration points for the twin**: the vessel bundle (ADR-0096), tag maps
-  (ADR-0097), driver contract (ADR-0025), `platform/v1` platform image
-  (ADR-0089), gateway protocol (ADR-0034, ADR-0111), journal (ADR-0021),
-  historian (ADR-0050), demo vessel in `examples/demo-vessel/`.
-- **Security boundary**: no interface to untrusted networks in v1, no remote
-  diagnostics, journal export on removable media only (ADR-0081). A later HOLME
-  gateway component will carry remote access.
-- **Compliance**: DNV Pt.4 Ch.9, Pt.4 Ch.8, Pt.6 Ch.5 Sec.21 (SP1), E0 and
-  UR E27 allocation are recorded clause by clause in ADRs.
+HOLME's alarm and monitoring system, which generates a vessel's automation
+system from one engineering model per vessel. It is HOLME-internal; the twin
+reaches it only through the contracts in `contracts/`.
 
 ## Regulatory and standards landscape
 
@@ -77,9 +57,8 @@ monitoring system. Architecture gate G0 passed 2026-11-12; 130+ ADRs.
   A twin that connects to OT networks is itself a CBS crossing a zone boundary,
   so its onboard footprint has to be designed with E26 in mind.
 - **DNV class rules**: DNV implements E26/E27 in its rules (Pt.4 Ch.9 for control
-  and monitoring systems). Use the project's DNV rule-check skill to verify
-  design decisions against specific clauses.
-- **ISO 19847 / ISO 19848** (not adopted; BIFROST object keys are the naming): shipboard data servers and standard data for
+  and monitoring systems).
+- **ISO 19847 / ISO 19848** (not adopted; the vessel description's object keys are the naming): shipboard data servers and standard data for
   shipboard machinery and equipment. DNV's Vessel Information Structure (VIS)
   and naming rules give a standard way to name data channels and assets.
   See <https://docs.vista.dnv.com/docs/standards/iso-19848>.
