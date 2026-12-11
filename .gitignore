@@ -1,0 +1,12 @@
+# Generated output is never committed
+/out/
+/build/
+target/
+node_modules/
+dist/
+*.tsbuildinfo
+.DS_Store
+__pycache__/
+*.pyc
+.env
+.env.*
